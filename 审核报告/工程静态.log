@@ -1,0 +1,78 @@
+All checks passed!
+ruff_rc=0
+08-工程化项目/W06-rpc-safety/tests/test_rpc_contract.py:23: error: Function is missing a return type annotation  [no-untyped-def]
+08-工程化项目/W06-rpc-safety/tests/test_rpc_contract.py:23: note: Use "-> None" if function does not return a value
+08-工程化项目/W06-rpc-safety/tests/test_rpc_contract.py:29: error: Function is missing a return type annotation  [no-untyped-def]
+08-工程化项目/W06-rpc-safety/main.py:26: error: Function is missing a type annotation  [no-untyped-def]
+08-工程化项目/W06-rpc-safety/main.py:40: error: Function is missing a type annotation  [no-untyped-def]
+08-工程化项目/W06-rpc-safety/main.py:46: error: Call to untyped function "set_feed_override" in typed context  [no-untyped-call]
+08-工程化项目/W06-rpc-safety/main.py:60: error: Call to untyped function "set_feed_override" in typed context  [no-untyped-call]
+08-工程化项目/W06-rpc-safety/main.py:71: error: Call to untyped function "dispatch" in typed context  [no-untyped-call]
+08-工程化项目/W06-rpc-safety/main.py:77: error: Call to untyped function "dispatch" in typed context  [no-untyped-call]
+08-工程化项目/W06-rpc-safety/main.py:81: error: Call to untyped function "dispatch" in typed context  [no-untyped-call]
+Found 9 errors in 2 files (checked 2 source files)
+08-工程化项目/W06-rpc-safety mypy_rc=1
+08-工程化项目/W09-data-cleaning/tests/test_cleaning_contract.py:23: error: Function is missing a return type annotation  [no-untyped-def]
+08-工程化项目/W09-data-cleaning/tests/test_cleaning_contract.py:23: note: Use "-> None" if function does not return a value
+08-工程化项目/W09-data-cleaning/tests/test_cleaning_contract.py:30: error: Function is missing a return type annotation  [no-untyped-def]
+08-工程化项目/W09-data-cleaning/main.py:10: error: Library stubs not installed for "pandas"  [import-untyped]
+08-工程化项目/W09-data-cleaning/main.py:10: note: Hint: "python3 -m pip install pandas-stubs"
+08-工程化项目/W09-data-cleaning/main.py:10: note: (or run "mypy --install-types" to install all missing stub packages)
+08-工程化项目/W09-data-cleaning/main.py:10: note: See https://mypy.readthedocs.io/en/stable/running_mypy.html#missing-imports
+Found 3 errors in 2 files (checked 2 source files)
+08-工程化项目/W09-data-cleaning mypy_rc=1
+08-工程化项目/W10-health-score/tests/test_health_contract.py:27: error: Function is missing a return type annotation  [no-untyped-def]
+08-工程化项目/W10-health-score/tests/test_health_contract.py:27: note: Use "-> None" if function does not return a value
+08-工程化项目/W10-health-score/tests/test_health_contract.py:34: error: Function is missing a return type annotation  [no-untyped-def]
+08-工程化项目/W10-health-score/tests/test_health_contract.py:34: note: Use "-> None" if function does not return a value
+08-工程化项目/W10-health-score/main.py:10: error: Library stubs not installed for "pandas"  [import-untyped]
+08-工程化项目/W10-health-score/main.py:10: note: Hint: "python3 -m pip install pandas-stubs"
+08-工程化项目/W10-health-score/main.py:10: note: (or run "mypy --install-types" to install all missing stub packages)
+08-工程化项目/W10-health-score/main.py:10: note: See https://mypy.readthedocs.io/en/stable/running_mypy.html#missing-imports
+08-工程化项目/W10-health-score/main.py:42: error: Value of type variable "AnyStr" of "abspath" cannot be "str | None"  [type-var]
+08-工程化项目/W10-health-score/main.py:43: error: Value of type variable "AnyStr" of "realpath" cannot be "str | None"  [type-var]
+08-工程化项目/W10-health-score/main.py:45: error: Argument 1 to "makedirs" has incompatible type "str | None"; expected "str | bytes | PathLike[str] | PathLike[bytes]"  [arg-type]
+08-工程化项目/W10-health-score/main.py:95: error: Argument 1 to "join" has incompatible type "str | None"; expected "str"  [arg-type]
+08-工程化项目/W10-health-score/main.py:102: error: Argument 1 to "join" has incompatible type "str | None"; expected "str"  [arg-type]
+08-工程化项目/W10-health-score/main.py:128: error: Argument 1 to "join" has incompatible type "str | None"; expected "str"  [arg-type]
+Found 9 errors in 2 files (checked 2 source files)
+08-工程化项目/W10-health-score mypy_rc=1
+08-工程化项目/W11-iforest-anomaly/tests/test_iforest_contract.py:23: error: Function is missing a return type annotation  [no-untyped-def]
+08-工程化项目/W11-iforest-anomaly/tests/test_iforest_contract.py:23: note: Use "-> None" if function does not return a value
+08-工程化项目/W11-iforest-anomaly/tests/test_iforest_contract.py:30: error: Function is missing a return type annotation  [no-untyped-def]
+08-工程化项目/W11-iforest-anomaly/main.py:11: error: Library stubs not installed for "pandas"  [import-untyped]
+08-工程化项目/W11-iforest-anomaly/main.py:11: note: Hint: "python3 -m pip install pandas-stubs"
+08-工程化项目/W11-iforest-anomaly/main.py:11: note: (or run "mypy --install-types" to install all missing stub packages)
+08-工程化项目/W11-iforest-anomaly/main.py:11: note: See https://mypy.readthedocs.io/en/stable/running_mypy.html#missing-imports
+08-工程化项目/W11-iforest-anomaly/main.py:43: error: Function is missing a type annotation  [no-untyped-def]
+08-工程化项目/W11-iforest-anomaly/main.py:61: error: Function is missing a type annotation  [no-untyped-def]
+08-工程化项目/W11-iforest-anomaly/main.py:67: error: Function is missing a type annotation  [no-untyped-def]
+08-工程化项目/W11-iforest-anomaly/main.py:68: error: Call to untyped function "INode" in typed context  [no-untyped-call]
+08-工程化项目/W11-iforest-anomaly/main.py:78: error: Call to untyped function "build" in typed context  [no-untyped-call]
+08-工程化项目/W11-iforest-anomaly/main.py:79: error: Call to untyped function "build" in typed context  [no-untyped-call]
+08-工程化项目/W11-iforest-anomaly/main.py:83: error: Function is missing a type annotation  [no-untyped-def]
+08-工程化项目/W11-iforest-anomaly/main.py:86: error: Call to untyped function "c_factor" in typed context  [no-untyped-call]
+08-工程化项目/W11-iforest-anomaly/main.py:96: error: Call to untyped function "build" in typed context  [no-untyped-call]
+08-工程化项目/W11-iforest-anomaly/main.py:99: error: Call to untyped function "path_len" in typed context  [no-untyped-call]
+08-工程化项目/W11-iforest-anomaly/main.py:102: error: Call to untyped function "c_factor" in typed context  [no-untyped-call]
+Found 14 errors in 2 files (checked 2 source files)
+08-工程化项目/W11-iforest-anomaly mypy_rc=1
+08-工程化项目/W12-dashboard-gen/tests/test_dashboard_contract.py:23: error: Function is missing a return type annotation  [no-untyped-def]
+08-工程化项目/W12-dashboard-gen/tests/test_dashboard_contract.py:23: note: Use "-> None" if function does not return a value
+08-工程化项目/W12-dashboard-gen/tests/test_dashboard_contract.py:29: error: Function is missing a return type annotation  [no-untyped-def]
+08-工程化项目/W12-dashboard-gen/main.py:31: error: Function is missing a type annotation  [no-untyped-def]
+08-工程化项目/W12-dashboard-gen/main.py:49: error: Call to untyped function "widget" in typed context  [no-untyped-call]
+08-工程化项目/W12-dashboard-gen/main.py:50: error: Call to untyped function "widget" in typed context  [no-untyped-call]
+08-工程化项目/W12-dashboard-gen/main.py:53: error: Call to untyped function "widget" in typed context  [no-untyped-call]
+08-工程化项目/W12-dashboard-gen/main.py:54: error: Call to untyped function "widget" in typed context  [no-untyped-call]
+08-工程化项目/W12-dashboard-gen/main.py:55: error: Call to untyped function "widget" in typed context  [no-untyped-call]
+08-工程化项目/W12-dashboard-gen/main.py:56: error: Call to untyped function "widget" in typed context  [no-untyped-call]
+08-工程化项目/W12-dashboard-gen/main.py:61: error: Value of type "object" is not indexable  [index]
+08-工程化项目/W12-dashboard-gen/main.py:69: error: "object" has no attribute "__iter__"; maybe "__dir__" or "__str__"? (not iterable)  [attr-defined]
+08-工程化项目/W12-dashboard-gen/main.py:76: error: Argument 1 to "len" has incompatible type "object"; expected "Sized"  [arg-type]
+08-工程化项目/W12-dashboard-gen/main.py:77: error: Argument 1 to "len" has incompatible type "object"; expected "Sized"  [arg-type]
+08-工程化项目/W12-dashboard-gen/main.py:78: error: "object" has no attribute "__iter__"; maybe "__dir__" or "__str__"? (not iterable)  [attr-defined]
+08-工程化项目/W12-dashboard-gen/main.py:78: error: Value of type "object" is not indexable  [index]
+08-工程化项目/W12-dashboard-gen/main.py:83: error: "object" has no attribute "__iter__"; maybe "__dir__" or "__str__"? (not iterable)  [attr-defined]
+Found 16 errors in 2 files (checked 2 source files)
+08-工程化项目/W12-dashboard-gen mypy_rc=1

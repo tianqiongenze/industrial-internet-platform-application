@@ -1,0 +1,64 @@
+06-Jupyter实训/W01_平台调研数据比对_学生版.ipynb 4 code cells 0 errors
+06-Jupyter实训/W01_平台调研数据比对_教师版.ipynb 4 code cells 0 errors
+06-Jupyter实训/W01_平台调研数据比对_教师版_executed.ipynb 4 code cells 0 errors
+06-Jupyter实训/W02_平台部署预检_学生版.ipynb 5 code cells 0 errors
+06-Jupyter实训/W02_平台部署预检_教师版.ipynb 5 code cells 0 errors
+06-Jupyter实训/W02_平台部署预检_教师版_executed.ipynb 5 code cells 0 errors
+06-Jupyter实训/W03_MQTT载荷自测_学生版.ipynb 4 code cells 0 errors
+06-Jupyter实训/W03_MQTT载荷自测_教师版.ipynb 4 code cells 0 errors
+06-Jupyter实训/W03_MQTT载荷自测_教师版_executed.ipynb 4 code cells 0 errors
+06-Jupyter实训/W04_Modbus点位核对_学生版.ipynb 4 code cells 0 errors
+06-Jupyter实训/W04_Modbus点位核对_教师版.ipynb 4 code cells 0 errors
+06-Jupyter实训/W04_Modbus点位核对_教师版_executed.ipynb 4 code cells 0 errors
+06-Jupyter实训/W05_物模型校验器_学生版.ipynb 5 code cells 0 errors
+06-Jupyter实训/W05_物模型校验器_教师版.ipynb 5 code cells 0 errors
+06-Jupyter实训/W05_物模型校验器_教师版_executed.ipynb 5 code cells 0 errors
+06-Jupyter实训/W06_反控安全校验_学生版.ipynb 4 code cells 0 errors
+06-Jupyter实训/W06_反控安全校验_教师版.ipynb 4 code cells 0 errors
+06-Jupyter实训/W06_反控安全校验_教师版_executed.ipynb 4 code cells 0 errors
+06-Jupyter实训/W07_告警逻辑仿真_学生版.ipynb 4 code cells 0 errors
+06-Jupyter实训/W07_告警逻辑仿真_教师版.ipynb 4 code cells 0 errors
+06-Jupyter实训/W07_告警逻辑仿真_教师版_executed.ipynb 4 code cells 0 errors
+06-Jupyter实训/W08_时序SQL工坊_学生版.ipynb 5 code cells 0 errors
+06-Jupyter实训/W08_时序SQL工坊_教师版.ipynb 5 code cells 0 errors
+06-Jupyter实训/W08_时序SQL工坊_教师版_executed.ipynb 5 code cells 0 errors
+06-Jupyter实训/W09_数据清洗与降采样_学生版.ipynb 4 code cells 0 errors
+06-Jupyter实训/W09_数据清洗与降采样_教师版.ipynb 4 code cells 0 errors
+06-Jupyter实训/W09_数据清洗与降采样_教师版_executed.ipynb 4 code cells 0 errors
+06-Jupyter实训/W10_健康度评分_学生版.ipynb 4 code cells 0 errors
+06-Jupyter实训/W10_健康度评分_教师版.ipynb 4 code cells 0 errors
+06-Jupyter实训/W10_健康度评分_教师版_executed.ipynb 4 code cells 0 errors
+06-Jupyter实训/W11_孤立森林检测_学生版.ipynb 5 code cells 0 errors
+06-Jupyter实训/W11_孤立森林检测_教师版.ipynb 5 code cells 0 errors
+06-Jupyter实训/W11_孤立森林检测_教师版_executed.ipynb 5 code cells 0 errors
+06-Jupyter实训/W12_大屏JSON生成_学生版.ipynb 4 code cells 0 errors
+06-Jupyter实训/W12_大屏JSON生成_教师版.ipynb 4 code cells 0 errors
+06-Jupyter实训/W12_大屏JSON生成_教师版_executed.ipynb 4 code cells 0 errors
+06-Jupyter实训/W13_工单状态机_学生版.ipynb 4 code cells 0 errors
+06-Jupyter实训/W13_工单状态机_教师版.ipynb 4 code cells 0 errors
+06-Jupyter实训/W13_工单状态机_教师版_executed.ipynb 4 code cells 0 errors
+06-Jupyter实训/W14_接口一致性校验_学生版.ipynb 5 code cells 0 errors
+06-Jupyter实训/W14_接口一致性校验_教师版.ipynb 4 code cells 0 errors
+06-Jupyter实训/W14_接口一致性校验_教师版_executed.ipynb 4 code cells 0 errors
+06-Jupyter实训/W15_负载自检与KPI_学生版.ipynb 4 code cells 0 errors
+06-Jupyter实训/W15_负载自检与KPI_教师版.ipynb 3 code cells 0 errors
+06-Jupyter实训/W15_负载自检与KPI_教师版_executed.ipynb 3 code cells 0 errors
+06-Jupyter实训/W16_机试自动评分_学生版.ipynb 4 code cells 0 errors
+06-Jupyter实训/W16_机试自动评分_教师版.ipynb 3 code cells 0 errors
+06-Jupyter实训/W16_机试自动评分_教师版_executed.ipynb 3 code cells 0 errors
+07-每周Python代码/W01_platform-survey.py AST OK
+07-每周Python代码/W02_deploy-preflight.py AST OK
+07-每周Python代码/W03_mqtt-onboard.py AST OK
+07-每周Python代码/W04_modbus-check.py AST OK
+07-每周Python代码/W05_thing-model-validator.py AST OK
+07-每周Python代码/W06_rpc-safety.py AST OK
+07-每周Python代码/W07_alarm-sim.py AST OK
+07-每周Python代码/W08_ts-sql-workshop.py AST OK
+07-每周Python代码/W09_data-cleaning.py AST OK
+07-每周Python代码/W10_health-score.py AST OK
+07-每周Python代码/W11_iforest-anomaly.py AST OK
+07-每周Python代码/W12_dashboard-gen.py AST OK
+07-每周Python代码/W13_workorder-fsm.py AST OK
+07-每周Python代码/W14_integration-check.py AST OK
+07-每周Python代码/W15_loadtest-kpi.py AST OK
+07-每周Python代码/W16_exam-grader.py AST OK

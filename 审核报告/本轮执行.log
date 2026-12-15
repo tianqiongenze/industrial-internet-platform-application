@@ -1,0 +1,241 @@
+07-每周Python代码/W01_platform-survey.py 0
+=== 课堂示例评分（5 分制） ===
+             平台  功能评分  成本评分  开放性评分
+ThingsBoard 社区版   4.5   5.0    5.0
+        华为云 IoT   4.8   3.0    3.5
+        某商业教学套件   3.5   2.0    2.5
+
+=== 加权评分排序 ===
+             平台  综合得分
+ThingsBoard 社区版  4.80
+        华为云 IoT  3.87
+        某商业教学套件  2.75
+推荐（课堂示例）：ThingsBoard 社区版，4.80 分，领先第二名 0.93 分
+选型边界：示例评分非厂商实测；实际选型须复核报价、许可、数据主权和现场兼容性。
+
+[图已保存] w01_platform_rank.png
+ 
+07-每周Python代码/W02_deploy-preflight.py 0
+=== ① docker-compose.yml 静态校验 ===
+服务定义：['tdengine', 'thingsboard'] -> PASS
+ThingsBoard 端口映射（8080/1883）：['1883', '5685', '5687', '8080'] -> PASS
+双服务数据卷声明与挂载：PASS
+Compose 原生配置校验：PASS
+
+=== ② 磁盘容量预检（要求 ≥ 20GB 空闲） ===
+工程目录所在文件系统空闲：313.4 GB -> PASS；Docker数据卷实际所在磁盘须另核
+
+=== ③ 端口占用预检（8080/1883/6041 应可用） ===
+port 8080: PASS（可绑定）
+port 1883: PASS（可绑定）
+port 6041: PASS（可绑定）
+
+=== 预检汇总 ===
+硬性 FAIL 项： 无
+待人工核对项： 无
+结论： 静态预检PASS（仍须核对Docker数据卷磁盘及部署后健康状态）
+ 
+07-每周Python代码/W03_mqtt-onboard.py 0
+=== 10 个教学采样点（seed=42） ===
+ spindle_speed  vibration  bearing_temp  status
+        2964.0       1.76          53.2 running
+        3406.1       1.84          54.3 running
+        4565.1       2.01          58.9 running
+           0.0       0.12          36.0    idle
+        5352.5       1.94          62.0 running
+        6035.9       1.78          62.1 running
+        5939.7       1.99          62.5 running
+        6032.3       1.77          59.4 running
+        5800.6       2.02          60.3 running
+        5073.7       1.86          59.8 running
+
+振动统计：mean=1.707  max=2.016（合成值）
+=== 协议校验 ===
+① 主题格式 v1/devices/me/telemetry -> PASS
+② JSON 必备键（10 条）-> PASS（0 缺键）
+③ 载荷示例：{"spindle_speed": 2964.0, "vibration": 1.756, "bearing_temp": 53.2, "motor_current": 13....
+
+结论：离线载荷结构自测PASS；真实 MQTT 发布、Token、QoS 与平台接收须在机房逐项验收。
+ 
+07-每周Python代码/W04_modbus-check.py 0
+=== 六点位离线编码与物理范围核对单 ===
+   地址    名称  寄存器读数      编码      还原值    合理范围   核对
+40001  X轴位置  11986      原值 11986 μm 0~32767 PASS
+40002  主轴负载     63      原值     63 %   0~100 PASS
+40003  气源压力    641     ×10 64.1 kPa   40~80 PASS
+40004 冷却液液位     77      原值     77 %   0~100 PASS
+40005  车间温度    246     ×10   24.6 ℃   18~32 PASS
+40006 设备运行字      1 bit0=运行    1 bit     0~3 PASS
+
+=== 核对结论 ===
+离线六点位编码与范围 PASS；真实 PLC/网关/平台三方一致性待现场验收
+工程纪律：任何点位变更必须走变更单并同步三方。
+ 
+07-每周Python代码/W05_thing-model-validator.py 0
+=== ① 命名规范（小写下划线） ===
+违规标识符： 无 —— PASS
+
+=== ② 量程完整性（动态遥测数值属性必须有 range，静态台账属性除外） ===
+缺量程： 无 —— PASS
+
+=== ③ 报警阈值出处（有 alarm 必须有 ref） ===
+无出处阈值： 无 —— PASS（拍脑袋阈值在验收会被打回）
+教学示例阈值（投运前需设备依据）： ['vibration', 'bearing_temp']
+
+=== ④ 静态台账分离（static=True 不得进入时序上报） ===
+疑似混入时序的台账： 无 —— PASS
+=== 校验汇总 ===
+{"命名": 0, "量程": 0, "出处": 0, "台账分离": 0}
+结论： 四查通过，仅适用于教学评审；投运前须补齐示例阈值的机型、测点和制造商依据
+ 
+07-每周Python代码/W06_rpc-safety.py 0
+=== 限幅测试用例 ===
+set_feed_override(    90) -> ack=True 期望=True  PASS
+set_feed_override(     0) -> ack=True 期望=True  PASS
+set_feed_override(   120) -> ack=True 期望=True  PASS
+set_feed_override(   200) -> ack=False 期望=False  PASS
+set_feed_override(    -5) -> ack=False 期望=False  PASS
+set_feed_override(  '90') -> ack=False 期望=False  PASS
+set_feed_override(  True) -> ack=False 期望=False  PASS
+set_feed_override(   nan) -> ack=False 期望=False  PASS
+set_feed_override(   inf) -> ack=False 期望=False  PASS
+
+=== 角色权限矩阵测试 ===
+ engineer 调用 stop_machine       ack=True 期望=True  PASS
+ operator 调用 stop_machine       ack=False 期望=False  PASS
+ observer 调用 stop_machine       ack=False 期望=False  PASS
+ observer 调用 query_tool_life    ack=False 期望=False  PASS
+ operator 调用 set_feed_override  ack=True 期望=True  PASS
+缺失/非法参数 None -> ack=False 期望=False  PASS
+缺失/非法参数 {} -> ack=False 期望=False  PASS
+缺失/非法参数 {'rate': True} -> ack=False 期望=False  PASS
+缺失/非法参数 {'rate': nan} -> ack=False 期望=False  PASS
+停机缺二次确认 None -> ack=False 期望=False  PASS
+停机缺二次确认 {} -> ack=False 期望=False  PASS
+停机缺二次确认 {'confirm': False} -> ack=False 期望=False  PASS
+停机缺二次确认 {'confirm': 1} -> ack=False 期望=False  PASS
+
+=== 汇总 ===
+教学模拟校验通过；真实设备上线仍须现场安全验收
+安全三条纪律：权限 · 限幅 · 二次确认；真实反控还需后端挑战令牌、审计与现场联锁
+ 
+07-每周Python代码/W07_alarm-sim.py 0
+=== 告警事件时间线 ===
+2026-11-09 10:11:00  TRIGGER
+2026-11-09 10:21:40  CLEAR
+
+防抖验证：索引40至50 71.5℃ 越限 11 点(首末相隔50s<60s)边界内回落未触发 -> PASS
+触发验证：持续超限段触发 1 次 -> PASS
+迟滞清除验证：持续低于65.0℃ 满300秒后清除 1 次 -> PASS
+量程前置过滤：1个无效读数 -> PASS
+
+[图已保存] w07_alarm_sim.png
+ 
+07-每周Python代码/W08_ts-sql-workshop.py 0
+=== ① DDL 校验：超级表列 ===
+列清单： ['spindle_speed', 'vibration', 'bearing_temp', 'motor_current', 'feed_rate', 'status']
+与物模型属性对应： PASS
+
+=== ② SQLite 教学代理：建表导入（5min 聚合数据） ===
+导入 2016 行（device/vib_mean/temp_mean/ts）
+
+=== ③ 查询一：每 30 分钟振动降采样均值（对照 TDengine INTERVAL(30m)） ===
+               d  halfhour  vib_mean
+2026-11-02 00:00         0     0.723
+2026-11-02 00:00         1     0.840
+2026-11-02 00:00         2     1.070
+2026-11-02 00:00         3     0.577
+2026-11-02 00:00         4     0.534
+2026-11-02 00:00         5     0.544
+
+=== ④ 查询二：正常期与退化期均值对照（非每小时聚合） ===
+phase   vib   temp    n
+  正常期 1.122 49.971 1152
+  退化期 1.001 47.320  864
+
+=== ⑤ 查询三：5 分钟均值筛查（非瞬时告警判定，案例线 2.8） ===
+（5min 均值未过 2.8，瞬时值筛查见第 7 周告警）
+ 
+07-每周Python代码/W09_data-cleaning.py 0
+基准复现：振动缺失 103/103、量程外 46/46；温度缺失 96/96、量程外 58/58
+清洗参数 VIB_MAX=8.0：聚合后 2016 行（基准 2016）
+[图已保存] w09_cleaning.png
+
+参数实验：将 VIB_MAX 改为 15 后记录聚合均值差异；10~15 区间样本可能保留，投运量程须核对传感器与设备依据。
+ 
+07-每周Python代码/W10_health-score.py 0
+=== 最近 24h 平均健康度 ===
+  CNC-01: 92.7
+  CNC-02: 35.1
+  CNC-03: 95.0
+
+基准对照：92.7 / 35.1 / 95.0（±1 分内为复现成功）
+[图已保存] w10_health.png
+
+权重实验提示：把 W 改为 {vib:0.70, temp:0.20, load:0.10}，CNC-02 分数会更低 —— 权重决定结论的灵敏度。
+ 
+07-每周Python代码/W11_iforest-anomaly.py 0
+稳态样本：1099｜孤立森林检出 33 点，精确率 97%（基准 33 点 / 97%）
+同一教学真值窗口：iForest 精确率 97.0%、召回率 10.2%；3σ 检出 2 点，精确率 100.0%、召回率 0.6%
+两法阈值与输入维度不同；此对照说明本教学数据上的取舍，不证明普遍优越。
+[图已保存] w11_iforest.png
+ 
+07-每周Python代码/W12_dashboard-gen.py 0
+=== 六宫格组件清单 ===
+  topology   车间设备拓扑     数据源=entity:CNC-01/02/03.status             刷新=5s
+  rt-curve   实时遥测曲线     数据源=timeseries:CNC-02.vibration            刷新=5s
+  alarm      告警中心       数据源=alarms:spindle_overheat                刷新=10s
+  health     设备健康榜      数据源=external:health_1h.csv                 刷新=60s
+  trend      健康度趋势      数据源=external:health_1h.csv                 刷新=300s
+  workorder  待办工单       数据源=api:/api/workorders?status=open        刷新=30s
+
+=== 审计三查 ===
+① 组件数 ≤7：6 -> PASS
+② 数据源声明非空且标明未接线：PASS
+③ 刷新周期合理（5~600s）：PASS
+
+[已导出] dashboard.json（教学规格；非 ThingsBoard 可直接导入配置）
+ 
+07-每周Python代码/W13_workorder-fsm.py 0
+=== 幂等与全流程测试 ===
+首次建单：{'ok': True, 'orderId': 'WO-0001'}
+重复告警：{'ok': False, 'reason': 'duplicated', 'orderId': 'WO-0001'}  -> PASS（未重复建单）
+未接单拒绝闭环：非法流转：待接单→已闭环
+闭环时长：150.0 分钟（教学时钟推进2.5小时）
+
+=== KPI 度量 ===
+工单 WO-0001 闭环时长：150.0 min（目标 <240min）-> PASS
+闭环率 = 已闭环 / 全部 = 1/1
+ 
+07-每周Python代码/W14_integration-check.py 0
+=== 教学清单静态校验 ===
+  [冲突] 组件 topology 引用未登记设备：CNC-04
+设备 4｜点位 4｜数据源 3｜冲突 1
+修正教学冲突后： PASS
+本地静态校验不证明平台数据绑定；真实联调须按配置和运行证据单独验收。
+ 
+07-每周Python代码/W15_loadtest-kpi.py 0
+=== ① 本机合成函数微基准（LOCAL_ONLY） ===
+调用200000次×3轮；耗时秒数：[0.458, 0.449, 0.445]
+中位数调用速率：445,100次读取/秒；折合890,201个遥测值/秒
+教学输入需求：0.6次读取/秒，即1.2个遥测值/秒
+不计算平台容量余量；该函数不含网络、持久化、并发或端到端延迟。
+
+=== ② 三流 KPI 现场验收清单 ===
+实时流｜遥测刷新≤5s｜UNVERIFIED｜W03本地载荷不证明平台刷新
+实时流｜告警防抖60s｜UNVERIFIED｜规则链现场触发与清除待验
+分析流｜健康榜与脚本同源｜UNVERIFIED｜W10离线CSV存在，W12大屏未绑定
+分析流｜AI标记与曲线同源｜UNVERIFIED｜W11离线检测存在，线上精确率待验
+业务流｜告警→建单<1min｜UNVERIFIED｜W13仅本机Mock契约
+业务流｜闭环率目标100%｜UNVERIFIED｜真实工单服务未联调
+结论：六项平台KPI均待现场验收；不得以本机函数速率替代平台压测。
+ 
+07-每周Python代码/W16_exam-grader.py 0
+=== 教学样例评分计算（DEMO，非真实考生成绩） ===
+功能57/60｜规范22/25｜时间10/15
+原始总分89；规则后总分89/100；良；正常
+11项功能及规范/计时的证据编号均为DEMO；真实评分须教师核验平台、录屏和日志。
+ 
+pytest 0
+ruff 0
+mypy 1
