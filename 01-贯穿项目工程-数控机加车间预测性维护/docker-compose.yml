@@ -1,0 +1,76 @@
+# 启明智造·数控机加车间预测性维护平台 —— 教学底座部署
+# 对应课程：第 2 周「平台私有化部署实务」
+# 使用：docker compose up -d   （镜像下载时间取决于现场网络）
+# 验证：浏览器打开 http://localhost:8080  （默认租户管理员 tenant@thingsboard.org / tenant）
+services:
+  # ---------------- 时序数据库（模块四） ----------------
+  tdengine:
+    image: tdengine/tdengine:3.3.2.0
+    container_name: workshop-tdengine
+    hostname: tdengine                    # 与 TAOS_FQDN 一致，重建时保持节点标识
+    restart: always
+    mem_limit: 1024m                      # 适配 8GB 高职机房内存保护
+    ports:
+      - "${BIND_HOST:-127.0.0.1}:6030:6030"       # 原生协议
+      - "${BIND_HOST:-127.0.0.1}:6041:6041"       # RESTful（WebSocket）
+    environment:
+      TAOS_FQDN: tdengine
+    volumes:
+      - tdengine-data:/var/lib/taos
+      - ./sql:/sql:ro                     # 建表脚本挂载，见 sql/tdengine_init.sql
+    healthcheck:
+      test: ["CMD", "taos", "-s", "SELECT SERVER_VERSION();"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+
+  # ---------------- 工业互联网平台（核心底座） ----------------
+  thingsboard:
+    image: thingsboard/tb-postgres:3.6.3     # 教学推荐 PostgreSQL 持久化版
+    container_name: workshop-thingsboard
+    restart: always
+    mem_limit: 2048m                         # 适配 8GB 高职机房内存保护
+    extra_hosts:
+      - "host.docker.internal:host-gateway"  # 兼容宿主机调试回调
+    ports:
+      - "${BIND_HOST:-127.0.0.1}:8080:9090"       # Web UI 与 HTTP API
+      - "${BIND_HOST:-127.0.0.1}:1883:1883"       # MQTT 设备接入
+      - "${BIND_HOST:-127.0.0.1}:5685:5685/udp"   # LwM2M CoAP（选配，ThingsBoard 默认端口）
+      - "${BIND_HOST:-127.0.0.1}:5687:5687/udp"   # LwM2M CoAP over DTLS（选配，ThingsBoard 默认端口）
+    environment:
+      TB_QUEUE_TYPE: in-memory               # 教学环境内存队列即可
+      JAVA_OPTS: "-Xms512m -Xmx1024m"        # 8GB 教学机房 JVM 堆内存限幅，防止 OOM
+    volumes:
+      - thingsboard-data:/data
+      - thingsboard-logs:/var/log/thingsboard
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:9090/login >/dev/null || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 10
+      start_period: 60s
+
+  # ---------------- 车间工单闭环服务（模块三/六，规则链容器内直连） ----------------
+  workshop-app:
+    image: python:3.11-slim
+    container_name: workshop-app
+    hostname: workshop-app
+    restart: always
+    mem_limit: 256m
+    command: ["python", "/app/app.py", "--host", "0.0.0.0", "--port", "18080", "--db", "/data/workorders.sqlite3"]
+    ports:
+      - "${BIND_HOST:-127.0.0.1}:18080:18080"     # 供宿主机浏览器/curl 查验工单
+    volumes:
+      - ./workshop_app:/app:ro
+      - workshop-app-data:/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:18080/health', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  tdengine-data:
+  thingsboard-data:
+  thingsboard-logs:
+  workshop-app-data:
