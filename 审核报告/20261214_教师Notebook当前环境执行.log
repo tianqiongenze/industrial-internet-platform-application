@@ -1,0 +1,18 @@
+cwd=/Users/joelgong/PycharmProjects/ai-course-teaching-resources/06-工业互联网平台应用/06-Jupyter实训
+mode=Jupyter kernel python3; notebook files not overwritten
+PASS W01_平台调研数据比对_教师版.ipynb 4.0s
+PASS W02_平台部署预检_教师版.ipynb 1.5s
+PASS W03_MQTT载荷自测_教师版.ipynb 1.8s
+PASS W04_Modbus点位核对_教师版.ipynb 2.0s
+PASS W05_物模型校验器_教师版.ipynb 1.2s
+PASS W06_反控安全校验_教师版.ipynb 1.1s
+PASS W07_告警逻辑仿真_教师版.ipynb 2.9s
+PASS W08_时序SQL工坊_教师版.ipynb 1.9s
+PASS W09_数据清洗与降采样_教师版.ipynb 3.1s
+PASS W10_健康度评分_教师版.ipynb 3.3s
+PASS W11_孤立森林检测_教师版.ipynb 3.0s
+PASS W12_大屏JSON生成_教师版.ipynb 1.2s
+PASS W13_工单状态机_教师版.ipynb 1.2s
+PASS W14_接口一致性校验_教师版.ipynb 1.3s
+PASS W15_负载自检与KPI_教师版.ipynb 1.6s
+PASS W16_机试自动评分_教师版.ipynb 1.4s

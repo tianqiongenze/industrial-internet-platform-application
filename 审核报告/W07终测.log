@@ -1,0 +1,74 @@
+['mypy', '--strict', '--python-executable', '/opt/anaconda3/envs/pp03/bin/python', '07-每周Python代码/W07_alarm-sim.py', '08-工程化项目/W07-alarm-sim/main.py', '08-工程化项目/W07-alarm-sim/tests/test_alarm_contract.py'] 1 08-工程化项目/W07-alarm-sim/main.py:124: error: Call to untyped function "date2num" in typed context  [no-untyped-call]
+07-每周Python代码/W07_alarm-sim.py:106: error: Call to untyped function "date2num" in typed context  [no-untyped-call]
+Found 2 errors in 2 files (checked 3 source files)
+ 
+['ruff', 'check', '07-每周Python代码/W07_alarm-sim.py', '08-工程化项目/W07-alarm-sim/main.py', '08-工程化项目/W07-alarm-sim/tests/test_alarm_contract.py', '工具/weekly/kit_a.py', '工具/weekly/kit_b.py', '工具/weekly/build.py', '工具/gen_weekdocs.py'] 1 F541 [*] f-string without any placeholders
+    --> 工具/weekly/build.py:1023:9
+     |
+1021 |             )
+1022 |     print(
+1023 |         f"[4] 检查 16 个工程目录，已有入口按原样保留→ 08-工程化项目/"
+     |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+1024 |     )
+     |
+help: Remove extraneous `f` prefix
+
+Found 1 error.
+[*] 1 fixable with the `--fix` option.
+ 
+['/opt/anaconda3/envs/pp03/bin/python', '-m', 'pytest', '-q', '-p', 'no:cacheprovider', '08-工程化项目/W07-alarm-sim/tests/test_alarm_contract.py'] 0 ..                                                                       [100%]
+2 passed in 3.55s
+ 
+['/opt/anaconda3/envs/pp03/bin/python', '07-每周Python代码/W07_alarm-sim.py'] 0 === 告警事件时间线 ===
+2026-11-09 10:11:00  TRIGGER
+2026-11-09 10:21:40  CLEAR
+
+防抖验证：索引40至50 71.5℃ 越限 11 点(首末相隔50s<60s)边界内回落未触发 -> PASS
+触发验证：持续超限段触发 1 次 -> PASS
+迟滞清除验证：持续低于65.0℃ 满300秒后清除 1 次 -> PASS
+量程前置过滤：1个无效读数 -> PASS
+
+[图已保存] w07_alarm_sim.png
+ 
+['/opt/anaconda3/envs/pp03/bin/python', '工具/refresh_extraction.py'] 0 刷新完成：22 份｜时间 2026-12-13 19:17:30
+六步法任务单-16周合订本.md ← 03-六步法任务单/六步法任务单-16周合订本.docx (44178字符)
+工业互联网平台应用-项目制课程设计方案.md ← 00-课程设计方案/工业互联网平台应用-项目制课程设计方案.docx (10905字符)
+贯穿项目软件工程流程与TOGAF架构治理手册.md ← 00-课程设计方案/贯穿项目软件工程流程与TOGAF架构治理手册.docx (6025字符)
+项目文档总集.md ← 00-课程设计方案/项目文档总集.docx (57345字符)
+期末机试试题与评分细则.md ← 04-考核评价/期末机试试题与评分细则.docx (3958字符)
+PPT/W01_平台认知与架构解析.md (3484字符)
+PPT/W02_平台私有化部署实务.md (3749字符)
+PPT/W03_MQTT设备模拟上云联调.md (3781字符)
+PPT/W04_工业网关与协议转换接入.md (3488字符)
+PPT/W05_物模型构建（一）属性建模.md (3260字符)
+PPT/W06_物模型事件服务与云端反控.md (3307字符)
+PPT/W07_规则引擎与告警链编排.md (3478字符)
+PPT/W08_工业时序数据库应用.md (3540字符)
+PPT/W09_数据清洗与统计聚合.md (3510字符)
+PPT/W10_设备健康度评估.md (3451字符)
+PPT/W11_孤立森林异常检测.md (3438字符)
+PPT/W12_低代码监控大屏开发.md (3210字符)
+PPT/W13_告警工单闭环App.md (3174字符)
+PPT/W14_综合集成阶段一底座构建.md (3095字符)
+PPT/W15_综合集成阶段二应用交付.md (3060字符)
+PPT/W16_工程验收答辩与期末机试.md (3082字符)
+PPT/整体说课.md (10333字符)
+ 
+['mypy', '--strict', '--python-executable', '/opt/anaconda3/envs/pp03/bin/python', '07-每周Python代码/W07_alarm-sim.py', '08-工程化项目/W07-alarm-sim/main.py', '08-工程化项目/W07-alarm-sim/tests/test_alarm_contract.py'] 0 Success: no issues found in 3 source files
+ 
+['ruff', 'check', '07-每周Python代码/W07_alarm-sim.py', '08-工程化项目/W07-alarm-sim/main.py', '08-工程化项目/W07-alarm-sim/tests/test_alarm_contract.py', '工具/weekly/kit_a.py', '工具/weekly/kit_b.py', '工具/weekly/build.py', '工具/gen_weekdocs.py'] 0 All checks passed!
+ 
+['/opt/anaconda3/envs/pp03/bin/python', '-m', 'pytest', '-q', '-p', 'no:cacheprovider', '08-工程化项目/W07-alarm-sim/tests/test_alarm_contract.py'] 0 ..                                                                       [100%]
+2 passed in 3.48s
+ 
+['/opt/anaconda3/envs/pp03/bin/python', '07-每周Python代码/W07_alarm-sim.py'] 0 === 告警事件时间线 ===
+2026-11-09 10:11:00  TRIGGER
+2026-11-09 10:21:40  CLEAR
+
+防抖验证：索引40至50 71.5℃ 越限 11 点(首末相隔50s<60s)边界内回落未触发 -> PASS
+触发验证：持续超限段触发 1 次 -> PASS
+迟滞清除验证：持续低于65.0℃ 满300秒后清除 1 次 -> PASS
+量程前置过滤：1个无效读数 -> PASS
+
+[图已保存] w07_alarm_sim.png
+ 

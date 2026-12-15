@@ -1,0 +1,7 @@
+1
+08-工程化项目/W07-alarm-sim/main.py:9: error: Library stubs not installed for "pandas"  [import-untyped]
+07-每周Python代码/W07_alarm-sim.py:6: error: Library stubs not installed for "pandas"  [import-untyped]
+07-每周Python代码/W07_alarm-sim.py:6: note: Hint: "python3 -m pip install pandas-stubs"
+07-每周Python代码/W07_alarm-sim.py:6: note: (or run "mypy --install-types" to install all missing stub packages)
+07-每周Python代码/W07_alarm-sim.py:6: note: See https://mypy.readthedocs.io/en/stable/running_mypy.html#missing-imports
+Found 2 errors in 2 files (checked 3 source files)

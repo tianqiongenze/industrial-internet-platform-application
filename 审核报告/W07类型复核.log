@@ -1,0 +1,533 @@
+['mypy', '--strict', '--python-executable', '/opt/anaconda3/envs/pp03/bin/python', '07-每周Python代码/W07_alarm-sim.py', '08-工程化项目/W07-alarm-sim/main.py', '08-工程化项目/W07-alarm-sim/tests/test_alarm_contract.py'] 1 08-工程化项目/W07-alarm-sim/main.py:115: error: Argument 2 to "plot" of "Axes" has incompatible type "ndarray[tuple[int], dtype[Any]] | ExtensionArray"; expected "float | Buffer | _SupportsArray[dtype[Any]] | _NestedSequence[_SupportsArray[dtype[Any]]] | complex | bytes | str | _NestedSequence[complex | bytes | str] | str"  [arg-type]
+08-工程化项目/W07-alarm-sim/main.py:124: error: Argument 1 to "axvline" of "Axes" has incompatible type "Timestamp"; expected "float"  [arg-type]
+08-工程化项目/W07-alarm-sim/main.py:126: error: Argument 1 to "text" of "Axes" has incompatible type "Timestamp"; expected "float"  [arg-type]
+07-每周Python代码/W07_alarm-sim.py:97: error: Argument 2 to "plot" of "Axes" has incompatible type "ndarray[tuple[int], dtype[Any]] | ExtensionArray"; expected "float | Buffer | _SupportsArray[dtype[Any]] | _NestedSequence[_SupportsArray[dtype[Any]]] | complex | bytes | str | _NestedSequence[complex | bytes | str] | str"  [arg-type]
+07-每周Python代码/W07_alarm-sim.py:106: error: Argument 1 to "axvline" of "Axes" has incompatible type "Timestamp"; expected "float"  [arg-type]
+07-每周Python代码/W07_alarm-sim.py:108: error: Argument 1 to "text" of "Axes" has incompatible type "Timestamp"; expected "float"  [arg-type]
+Found 6 errors in 2 files (checked 3 source files)
+ 
+['ruff', 'check', '07-每周Python代码/W07_alarm-sim.py', '08-工程化项目/W07-alarm-sim/main.py', '08-工程化项目/W07-alarm-sim/tests/test_alarm_contract.py', '工具/weekly/kit_a.py', '工具/weekly/kit_b.py', '工具/weekly/build.py', '工具/gen_assessment.py', '工具/gen_weekdocs.py'] 1 E702 Multiple statements on one line (semicolon)
+  --> 工具/gen_assessment.py:19:30
+   |
+18 | def font(run, size=10.5, bold=False, cn="宋体", color=None):
+19 |     run.font.name = "Calibri"; run.font.size = Pt(size); run.font.bold = bold
+   |                              ^
+20 |     run._element.rPr.rFonts.set(qn("w:eastAsia"), cn)
+21 |     if color:
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> 工具/gen_assessment.py:19:56
+   |
+18 | def font(run, size=10.5, bold=False, cn="宋体", color=None):
+19 |     run.font.name = "Calibri"; run.font.size = Pt(size); run.font.bold = bold
+   |                                                        ^
+20 |     run._element.rPr.rFonts.set(qn("w:eastAsia"), cn)
+21 |     if color:
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> 工具/gen_assessment.py:26:45
+   |
+25 | def h1(doc, text, size=16):
+26 |     p = doc.add_paragraph(style="Heading 1"); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+   |                                             ^
+27 |     r = p.add_run(text); font(r, size, True, "黑体", (0x1E, 0x3A, 0x8A))
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> 工具/gen_assessment.py:27:24
+   |
+25 | def h1(doc, text, size=16):
+26 |     p = doc.add_paragraph(style="Heading 1"); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+27 |     r = p.add_run(text); font(r, size, True, "黑体", (0x1E, 0x3A, 0x8A))
+   |                        ^
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> 工具/gen_assessment.py:32:24
+   |
+30 | def h2(doc, text):
+31 |     p = doc.add_paragraph(style="Heading 2")
+32 |     r = p.add_run(text); font(r, 13, True, "黑体", (0x1E, 0x3A, 0x8A))
+   |                        ^
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> 工具/gen_assessment.py:37:24
+   |
+35 | def h3(doc, text):
+36 |     p = doc.add_paragraph(style="Heading 3")
+37 |     r = p.add_run(text); font(r, 11, True, "黑体", (0x0F, 0x17, 0x2A))
+   |                        ^
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> 工具/gen_assessment.py:43:24
+   |
+41 |     """A3 表题注：表 N 连续编号"""
+42 |     p = doc.add_paragraph()
+43 |     r = p.add_run(text); font(r, 10.5, True, "黑体")
+   |                        ^
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> 工具/gen_assessment.py:47:28
+   |
+46 | def para(doc, text, size=10.5, bold=False, cn="宋体", color=None):
+47 |     p = doc.add_paragraph(); r = p.add_run(text); font(r, size, bold, cn, color)
+   |                            ^
+48 |     return p
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> 工具/gen_assessment.py:47:49
+   |
+46 | def para(doc, text, size=10.5, bold=False, cn="宋体", color=None):
+47 |     p = doc.add_paragraph(); r = p.add_run(text); font(r, size, bold, cn, color)
+   |                                                 ^
+48 |     return p
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> 工具/gen_assessment.py:94:28
+   |
+92 | for s in doc.sections:
+93 |     # A10 页面改 A4（210mm×297mm）
+94 |     s.page_width = Cm(21.0); s.page_height = Cm(29.7)
+   |                            ^
+95 |     s.top_margin = s.bottom_margin = Cm(2.0); s.left_margin = s.right_margin = Cm(2.2)
+96 | style = doc.styles["Normal"]; style.font.name = "Calibri"; style.font.size = Pt(10.5)
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> 工具/gen_assessment.py:95:45
+   |
+93 |     # A10 页面改 A4（210mm×297mm）
+94 |     s.page_width = Cm(21.0); s.page_height = Cm(29.7)
+95 |     s.top_margin = s.bottom_margin = Cm(2.0); s.left_margin = s.right_margin = Cm(2.2)
+   |                                             ^
+96 | style = doc.styles["Normal"]; style.font.name = "Calibri"; style.font.size = Pt(10.5)
+97 | style._element.rPr.rFonts.set(qn("w:eastAsia"), "宋体")
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> 工具/gen_assessment.py:96:29
+   |
+94 |     s.page_width = Cm(21.0); s.page_height = Cm(29.7)
+95 |     s.top_margin = s.bottom_margin = Cm(2.0); s.left_margin = s.right_margin = Cm(2.2)
+96 | style = doc.styles["Normal"]; style.font.name = "Calibri"; style.font.size = Pt(10.5)
+   |                             ^
+97 | style._element.rPr.rFonts.set(qn("w:eastAsia"), "宋体")
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> 工具/gen_assessment.py:96:58
+   |
+94 |     s.page_width = Cm(21.0); s.page_height = Cm(29.7)
+95 |     s.top_margin = s.bottom_margin = Cm(2.0); s.left_margin = s.right_margin = Cm(2.2)
+96 | style = doc.styles["Normal"]; style.font.name = "Calibri"; style.font.size = Pt(10.5)
+   |                                                          ^
+97 | style._element.rPr.rFonts.set(qn("w:eastAsia"), "宋体")
+   |
+
+E702 Multiple statements on one line (semicolon)
+   --> 工具/gen_assessment.py:113:36
+    |
+111 | para(doc, "试卷说明：A/B 卷同构换参、任务 4/5 场景差异化——A 卷磨齿机 CNC-TEST/VMG300，B 卷五轴加工中心 CNC-B02/VMX420；任务 1~3 仅换设                                   …
+112 | caption(doc, "表 1　期末机试评分细则表（百分制，A/B 卷通用）")
+113 | tbl = doc.add_table(rows=1, cols=4); tbl.style = "Table Grid"
+    |                                    ^
+114 | hdr = ["评分项", "分值", "评分点", "扣分规则"]
+115 | for j, htxt in enumerate(hdr):
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> 工具/gen_assessment.py:116:29
+    |
+114 | hdr = ["评分项", "分值", "评分点", "扣分规则"]
+115 | for j, htxt in enumerate(hdr):
+116 |     c = tbl.rows[0].cells[j]; c.paragraphs[0].text = ""
+    |                             ^
+117 |     r = c.paragraphs[0].add_run(htxt); font(r, 10, True)
+118 |     tcPr = c._element.get_or_add_tcPr(); el = OxmlElement("w:shd"); el.set(qn("w:fill"), "DBEAFE"); tcPr.append(el)
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> 工具/gen_assessment.py:117:38
+    |
+115 | for j, htxt in enumerate(hdr):
+116 |     c = tbl.rows[0].cells[j]; c.paragraphs[0].text = ""
+117 |     r = c.paragraphs[0].add_run(htxt); font(r, 10, True)
+    |                                      ^
+118 |     tcPr = c._element.get_or_add_tcPr(); el = OxmlElement("w:shd"); el.set(qn("w:fill"), "DBEAFE"); tcPr.append(el)
+119 | rows = [
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> 工具/gen_assessment.py:118:40
+    |
+116 |     c = tbl.rows[0].cells[j]; c.paragraphs[0].text = ""
+117 |     r = c.paragraphs[0].add_run(htxt); font(r, 10, True)
+118 |     tcPr = c._element.get_or_add_tcPr(); el = OxmlElement("w:shd"); el.set(qn("w:fill"), "DBEAFE"); tcPr.append(el)
+    |                                        ^
+119 | rows = [
+120 |     ("功能达成", 60, "任务 1~4 各验收点", "每失败一项扣该项分值的 50%；核心链路（接入+告警）失败直接不及格"),
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> 工具/gen_assessment.py:118:67
+    |
+116 |     c = tbl.rows[0].cells[j]; c.paragraphs[0].text = ""
+117 |     r = c.paragraphs[0].add_run(htxt); font(r, 10, True)
+118 |     tcPr = c._element.get_or_add_tcPr(); el = OxmlElement("w:shd"); el.set(qn("w:fill"), "DBEAFE"); tcPr.append(el)
+    |                                                                   ^
+119 | rows = [
+120 |     ("功能达成", 60, "任务 1~4 各验收点", "每失败一项扣该项分值的 50%；核心链路（接入+告警）失败直接不及格"),
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> 工具/gen_assessment.py:118:99
+    |
+116 |     c = tbl.rows[0].cells[j]; c.paragraphs[0].text = ""
+117 |     r = c.paragraphs[0].add_run(htxt); font(r, 10, True)
+118 |     tcPr = c._element.get_or_add_tcPr(); el = OxmlElement("w:shd"); el.set(qn("w:fill"), "DBEAFE"); tcPr.append(el)
+    |                                                                                                   ^
+119 | rows = [
+120 |     ("功能达成", 60, "任务 1~4 各验收点", "每失败一项扣该项分值的 50%；核心链路（接入+告警）失败直接不及格"),
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> 工具/gen_assessment.py:128:28
+    |
+126 |     row = tbl.add_row()
+127 |     for j, v in enumerate([a, b, c_, d]):
+128 |         cell = row.cells[j]; cell.paragraphs[0].text = ""
+    |                            ^
+129 |         r = cell.paragraphs[0].add_run(str(v)); font(r, 9.5)
+130 | para(doc, "注释（分值映射说明）：任务 1~4 分值合计 90 分（20+20+25+25），评分细则表『功能达成 60 分』按比例折算计入：功能达成得分 = 任                                               …
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> 工具/gen_assessment.py:129:47
+    |
+127 |     for j, v in enumerate([a, b, c_, d]):
+128 |         cell = row.cells[j]; cell.paragraphs[0].text = ""
+129 |         r = cell.paragraphs[0].add_run(str(v)); font(r, 9.5)
+    |                                               ^
+130 | para(doc, "注释（分值映射说明）：任务 1~4 分值合计 90 分（20+20+25+25），评分细则表『功能达成 60 分』按比例折算计入：功能达成得分 = 任                                               …
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> 工具/gen_assessment.py:135:40
+    |
+133 | h2(doc, "效率与时间算例（40/35/30/25/42min 五档验证）")
+134 | caption(doc, "表 2　效率与时间五算例表（满分 15 分）")
+135 | tbl_eff = doc.add_table(rows=1, cols=3); tbl_eff.style = "Table Grid"
+    |                                        ^
+136 | for j, htxt in enumerate(["完成用时", "判定档位", "效率得分"]):
+137 |     c = tbl_eff.rows[0].cells[j]; c.paragraphs[0].text = ""
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> 工具/gen_assessment.py:137:33
+    |
+135 | tbl_eff = doc.add_table(rows=1, cols=3); tbl_eff.style = "Table Grid"
+136 | for j, htxt in enumerate(["完成用时", "判定档位", "效率得分"]):
+137 |     c = tbl_eff.rows[0].cells[j]; c.paragraphs[0].text = ""
+    |                                 ^
+138 |     r = c.paragraphs[0].add_run(htxt); font(r, 10, True)
+139 |     tcPr = c._element.get_or_add_tcPr(); el = OxmlElement("w:shd"); el.set(qn("w:fill"), "DBEAFE"); tcPr.append(el)
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> 工具/gen_assessment.py:138:38
+    |
+136 | for j, htxt in enumerate(["完成用时", "判定档位", "效率得分"]):
+137 |     c = tbl_eff.rows[0].cells[j]; c.paragraphs[0].text = ""
+138 |     r = c.paragraphs[0].add_run(htxt); font(r, 10, True)
+    |                                      ^
+139 |     tcPr = c._element.get_or_add_tcPr(); el = OxmlElement("w:shd"); el.set(qn("w:fill"), "DBEAFE"); tcPr.append(el)
+140 | for a, b, c_ in [
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> 工具/gen_assessment.py:139:40
+    |
+137 |     c = tbl_eff.rows[0].cells[j]; c.paragraphs[0].text = ""
+138 |     r = c.paragraphs[0].add_run(htxt); font(r, 10, True)
+139 |     tcPr = c._element.get_or_add_tcPr(); el = OxmlElement("w:shd"); el.set(qn("w:fill"), "DBEAFE"); tcPr.append(el)
+    |                                        ^
+140 | for a, b, c_ in [
+141 |     ("40min", "基准档（限时 40min 内完成）", "10"),
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> 工具/gen_assessment.py:139:67
+    |
+137 |     c = tbl_eff.rows[0].cells[j]; c.paragraphs[0].text = ""
+138 |     r = c.paragraphs[0].add_run(htxt); font(r, 10, True)
+139 |     tcPr = c._element.get_or_add_tcPr(); el = OxmlElement("w:shd"); el.set(qn("w:fill"), "DBEAFE"); tcPr.append(el)
+    |                                                                   ^
+140 | for a, b, c_ in [
+141 |     ("40min", "基准档（限时 40min 内完成）", "10"),
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> 工具/gen_assessment.py:139:99
+    |
+137 |     c = tbl_eff.rows[0].cells[j]; c.paragraphs[0].text = ""
+138 |     r = c.paragraphs[0].add_run(htxt); font(r, 10, True)
+139 |     tcPr = c._element.get_or_add_tcPr(); el = OxmlElement("w:shd"); el.set(qn("w:fill"), "DBEAFE"); tcPr.append(el)
+    |                                                                                                   ^
+140 | for a, b, c_ in [
+141 |     ("40min", "基准档（限时 40min 内完成）", "10"),
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> 工具/gen_assessment.py:149:28
+    |
+147 |     row = tbl_eff.add_row()
+148 |     for j, v in enumerate([a, b, c_]):
+149 |         cell = row.cells[j]; cell.paragraphs[0].text = ""
+    |                            ^
+150 |         r = cell.paragraphs[0].add_run(str(v)); font(r, 9.5)
+151 | para(doc, "算例口径：超时不足 2min 按 2min 计（向上取整 ROUNDUP），扣至 0 为止（如 50min 超时 10min 扣 10→0 分；52min 扣 12 仍记 0 分                                …
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> 工具/gen_assessment.py:150:47
+    |
+148 |     for j, v in enumerate([a, b, c_]):
+149 |         cell = row.cells[j]; cell.paragraphs[0].text = ""
+150 |         r = cell.paragraphs[0].add_run(str(v)); font(r, 9.5)
+    |                                               ^
+151 | para(doc, "算例口径：超时不足 2min 按 2min 计（向上取整 ROUNDUP），扣至 0 为止（如 50min 超时 10min 扣 10→0 分；52min 扣 12 仍记 0 分                                …
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> 工具/gen_assessment.py:155:37
+    |
+153 | h2(doc, "答辩评分细则（占课程总评 15%，细则见下表）")
+154 | caption(doc, "表 3　答辩评分细则表（占课程总评 15%）")
+155 | tbl2 = doc.add_table(rows=1, cols=3); tbl2.style = "Table Grid"
+    |                                     ^
+156 | hdr2 = ["维度", "分值", "评分要点"]
+157 | for j, htxt in enumerate(hdr2):
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> 工具/gen_assessment.py:158:30
+    |
+156 | hdr2 = ["维度", "分值", "评分要点"]
+157 | for j, htxt in enumerate(hdr2):
+158 |     c = tbl2.rows[0].cells[j]; c.paragraphs[0].text = ""
+    |                              ^
+159 |     r = c.paragraphs[0].add_run(htxt); font(r, 10, True)
+160 |     tcPr = c._element.get_or_add_tcPr(); el = OxmlElement("w:shd"); el.set(qn("w:fill"), "DCFCE7"); tcPr.append(el)
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> 工具/gen_assessment.py:159:38
+    |
+157 | for j, htxt in enumerate(hdr2):
+158 |     c = tbl2.rows[0].cells[j]; c.paragraphs[0].text = ""
+159 |     r = c.paragraphs[0].add_run(htxt); font(r, 10, True)
+    |                                      ^
+160 |     tcPr = c._element.get_or_add_tcPr(); el = OxmlElement("w:shd"); el.set(qn("w:fill"), "DCFCE7"); tcPr.append(el)
+161 | rows2 = [
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> 工具/gen_assessment.py:160:40
+    |
+158 |     c = tbl2.rows[0].cells[j]; c.paragraphs[0].text = ""
+159 |     r = c.paragraphs[0].add_run(htxt); font(r, 10, True)
+160 |     tcPr = c._element.get_or_add_tcPr(); el = OxmlElement("w:shd"); el.set(qn("w:fill"), "DCFCE7"); tcPr.append(el)
+    |                                        ^
+161 | rows2 = [
+162 |     ("技术正确性", 40, "架构讲述无硬伤；数据结论与交付物一致；追问回答技术依据充分"),
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> 工具/gen_assessment.py:160:67
+    |
+158 |     c = tbl2.rows[0].cells[j]; c.paragraphs[0].text = ""
+159 |     r = c.paragraphs[0].add_run(htxt); font(r, 10, True)
+160 |     tcPr = c._element.get_or_add_tcPr(); el = OxmlElement("w:shd"); el.set(qn("w:fill"), "DCFCE7"); tcPr.append(el)
+    |                                                                   ^
+161 | rows2 = [
+162 |     ("技术正确性", 40, "架构讲述无硬伤；数据结论与交付物一致；追问回答技术依据充分"),
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> 工具/gen_assessment.py:160:99
+    |
+158 |     c = tbl2.rows[0].cells[j]; c.paragraphs[0].text = ""
+159 |     r = c.paragraphs[0].add_run(htxt); font(r, 10, True)
+160 |     tcPr = c._element.get_or_add_tcPr(); el = OxmlElement("w:shd"); el.set(qn("w:fill"), "DCFCE7"); tcPr.append(el)
+    |                                                                                                   ^
+161 | rows2 = [
+162 |     ("技术正确性", 40, "架构讲述无硬伤；数据结论与交付物一致；追问回答技术依据充分"),
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> 工具/gen_assessment.py:170:28
+    |
+168 |     row = tbl2.add_row()
+169 |     for j, v in enumerate([a, b, c_]):
+170 |         cell = row.cells[j]; cell.paragraphs[0].text = ""
+    |                            ^
+171 |         r = cell.paragraphs[0].add_run(str(v)); font(r, 9.5)
+172 | # ---- A11 权重闭合声明 ----
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> 工具/gen_assessment.py:171:47
+    |
+169 |     for j, v in enumerate([a, b, c_]):
+170 |         cell = row.cells[j]; cell.paragraphs[0].text = ""
+171 |         r = cell.paragraphs[0].add_run(str(v)); font(r, 9.5)
+    |                                               ^
+172 | # ---- A11 权重闭合声明 ----
+173 | para(doc, "课程总评构成（权重闭合）：过程考核 50%（任务单/企业元验收 30%＋考勤规范 10%＋随堂测评 10%）＋期末机试 35%＋答辩 15%＝100%。                                              …
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> 工具/gen_assessment.py:185:15
+    |
+183 | body_font = Font(name="Microsoft YaHei", size=10)
+184 |
+185 | ws = wb.active; ws.title = "过程考核评分表"
+    |               ^
+186 | ws["A1"] = "《工业互联网平台应用》过程考核评分表（占课程总评 50%）"
+187 | ws["A1"].font = Font(name="Microsoft YaHei", size=13, bold=True)
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> 工具/gen_assessment.py:201:22
+    |
+199 | for j, h in enumerate(headers, start=1):
+200 |     c = ws.cell(row=row, column=j, value=h)
+201 |     c.font = hdr_font; c.fill = hdr_fill; c.border = border
+    |                      ^
+202 |     c.alignment = Alignment(horizontal="center", vertical="center", wrap_text=True)
+203 | for i in range(8):
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> 工具/gen_assessment.py:201:41
+    |
+199 | for j, h in enumerate(headers, start=1):
+200 |     c = ws.cell(row=row, column=j, value=h)
+201 |     c.font = hdr_font; c.fill = hdr_fill; c.border = border
+    |                                         ^
+202 |     c.alignment = Alignment(horizontal="center", vertical="center", wrap_text=True)
+203 | for i in range(8):
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> 工具/gen_assessment.py:214:37
+    |
+212 |     ws.cell(row=r, column=23, value=f'=IFERROR(IF(OR(COUNT(D{r}:S{r})<>16,COUNT(U{r}:V{r})<>2,MIN(D{r}:S{r})<0,MAX(D{r}:S{r})>100,MIN…
+213 |     for j in range(1, 24):
+214 |         c = ws.cell(row=r, column=j); c.border = border; c.font = body_font
+    |                                     ^
+215 |         c.alignment = Alignment(horizontal="center")
+216 | widths = [10, 11, 6] + [9.5] * 16 + [13, 12, 12, 12]
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> 工具/gen_assessment.py:214:56
+    |
+212 |     ws.cell(row=r, column=23, value=f'=IFERROR(IF(OR(COUNT(D{r}:S{r})<>16,COUNT(U{r}:V{r})<>2,MIN(D{r}:S{r})<0,MAX(D{r}:S{r})>100,MIN…
+213 |     for j in range(1, 24):
+214 |         c = ws.cell(row=r, column=j); c.border = border; c.font = body_font
+    |                                                        ^
+215 |         c.alignment = Alignment(horizontal="center")
+216 | widths = [10, 11, 6] + [9.5] * 16 + [13, 12, 12, 12]
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> 工具/gen_assessment.py:246:26
+    |
+244 |     for c_i, v in enumerate(row_vals, start=1):
+245 |         c = ws2.cell(row=r_i, column=c_i, value=v)
+246 |         c.border = border; c.alignment = Alignment(wrap_text=True, vertical="center")
+    |                          ^
+247 |         c.font = Font(name="Microsoft YaHei", size=10, bold=(r_i == 1), color="FFFFFF" if r_i == 1 else "0F172A")
+248 |         if r_i == 1:
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> 工具/gen_assessment.py:264:22
+    |
+262 | for j, h in enumerate(["完成用时(min)", "效率得分(15分制)", "算例预期", "校验"], start=1):
+263 |     c = ws3.cell(row=3, column=j, value=h)
+264 |     c.font = hdr_font; c.fill = hdr_fill; c.border = border
+    |                      ^
+265 |     c.alignment = Alignment(horizontal="center", vertical="center")
+266 | EFF_FORMULA = '=IF(A{r}="","",MAX(0,IF(A{r}<=25,15,IF(A{r}<=30,13,IF(A{r}<=40,10,10-2*ROUNDUP((A{r}-40)/2,0))))))'
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> 工具/gen_assessment.py:264:41
+    |
+262 | for j, h in enumerate(["完成用时(min)", "效率得分(15分制)", "算例预期", "校验"], start=1):
+263 |     c = ws3.cell(row=3, column=j, value=h)
+264 |     c.font = hdr_font; c.fill = hdr_fill; c.border = border
+    |                                         ^
+265 |     c.alignment = Alignment(horizontal="center", vertical="center")
+266 | EFF_FORMULA = '=IF(A{r}="","",MAX(0,IF(A{r}<=25,15,IF(A{r}<=30,13,IF(A{r}<=40,10,10-2*ROUNDUP((A{r}-40)/2,0))))))'
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> 工具/gen_assessment.py:278:38
+    |
+276 | for r in range(4, 10):
+277 |     for j in range(1, 5):
+278 |         c = ws3.cell(row=r, column=j); c.border = border; c.font = body_font
+    |                                      ^
+279 |         c.alignment = Alignment(horizontal="center")
+280 | for col, w in zip("ABCD", [16, 18, 12, 10]):
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> 工具/gen_assessment.py:278:57
+    |
+276 | for r in range(4, 10):
+277 |     for j in range(1, 5):
+278 |         c = ws3.cell(row=r, column=j); c.border = border; c.font = body_font
+    |                                                         ^
+279 |         c.alignment = Alignment(horizontal="center")
+280 | for col, w in zip("ABCD", [16, 18, 12, 10]):
+    |
+
+F541 [*] f-string without any placeholders
+    --> 工具/weekly/build.py:1023:9
+     |
+1021 |             )
+1022 |     print(
+1023 |         f"[4] 检查 16 个工程目录，已有入口按原样保留→ 08-工程化项目/"
+     |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+1024 |     )
+     |
+help: Remove extraneous `f` prefix
+
+Found 48 errors.
+[*] 1 fixable with the `--fix` option.
+ 
+['/opt/anaconda3/envs/pp03/bin/python', '-m', 'pytest', '-q', '-p', 'no:cacheprovider', '08-工程化项目/W07-alarm-sim/tests/test_alarm_contract.py'] 0 ..                                                                       [100%]
+2 passed in 3.56s
+ 
+['/opt/anaconda3/envs/pp03/bin/python', '07-每周Python代码/W07_alarm-sim.py'] 0 === 告警事件时间线 ===
+2026-11-09 10:11:00  TRIGGER
+2026-11-09 10:21:40  CLEAR
+
+防抖验证：索引40至50 71.5℃ 越限 11 点(首末相隔50s<60s)边界内回落未触发 -> PASS
+触发验证：持续超限段触发 1 次 -> PASS
+迟滞清除验证：持续低于65.0℃ 满300秒后清除 1 次 -> PASS
+量程前置过滤：1个无效读数 -> PASS
+
+[图已保存] w07_alarm_sim.png
+ 
