@@ -1,0 +1,9 @@
+{
+  "week": 16,
+  "project": "exam-grader",
+  "params": {
+    "grade_excellent": 90,
+    "grade_good": 75,
+    "grade_pass": 60
+  }
+}

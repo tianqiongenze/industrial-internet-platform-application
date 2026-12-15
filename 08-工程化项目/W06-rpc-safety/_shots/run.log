@@ -1,0 +1,33 @@
+=== 限幅测试用例 ===
+set_feed_override(    90) -> ack=True 期望=True  PASS
+set_feed_override(     0) -> ack=True 期望=True  PASS
+set_feed_override(   120) -> ack=True 期望=True  PASS
+set_feed_override(     0) -> ack=True 期望=True  PASS
+set_feed_override(   120) -> ack=True 期望=True  PASS
+set_feed_override(    -1) -> ack=False 期望=False  PASS
+set_feed_override(   121) -> ack=False 期望=False  PASS
+set_feed_override(   200) -> ack=False 期望=False  PASS
+set_feed_override(    -5) -> ack=False 期望=False  PASS
+set_feed_override(  '90') -> ack=False 期望=False  PASS
+set_feed_override(  True) -> ack=False 期望=False  PASS
+set_feed_override(   nan) -> ack=False 期望=False  PASS
+set_feed_override(   inf) -> ack=False 期望=False  PASS
+
+=== 角色权限矩阵测试 ===
+ engineer 调用 stop_machine       ack=True 期望=True  PASS
+ operator 调用 stop_machine       ack=False 期望=False  PASS
+ observer 调用 stop_machine       ack=False 期望=False  PASS
+ observer 调用 query_tool_life    ack=False 期望=False  PASS
+ operator 调用 set_feed_override  ack=True 期望=True  PASS
+缺失/非法参数 None -> ack=False 期望=False  PASS
+缺失/非法参数 {} -> ack=False 期望=False  PASS
+缺失/非法参数 {'rate': True} -> ack=False 期望=False  PASS
+缺失/非法参数 {'rate': nan} -> ack=False 期望=False  PASS
+停机缺二次确认 None -> ack=False 期望=False  PASS
+停机缺二次确认 {} -> ack=False 期望=False  PASS
+停机缺二次确认 {'confirm': False} -> ack=False 期望=False  PASS
+停机缺二次确认 {'confirm': 1} -> ack=False 期望=False  PASS
+
+=== 汇总 ===
+教学模拟校验通过；真实设备上线仍须现场安全验收
+安全三条纪律：权限 · 限幅 · 二次确认；真实反控还需后端挑战令牌、审计与现场联锁

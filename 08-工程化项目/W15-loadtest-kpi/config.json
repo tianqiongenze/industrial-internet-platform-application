@@ -1,0 +1,9 @@
+{
+  "week": 15,
+  "project": "loadtest-kpi",
+  "params": {
+    "n_samples": 200000,
+    "repeat_count": 3,
+    "read_rate_need": 0.6
+  }
+}

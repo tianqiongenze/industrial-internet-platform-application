@@ -1,0 +1,10 @@
+{
+  "week": 3,
+  "project": "mqtt-onboard",
+  "params": {
+    "topic": "v1/devices/me/telemetry",
+    "n_samples": 10,
+    "degrade": 0.2,
+    "seed": 42
+  }
+}

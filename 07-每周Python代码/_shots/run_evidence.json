@@ -1,0 +1,135 @@
+{
+  "python_version": "Python 3.12.11",
+  "python_path": "/opt/anaconda3/envs/pp03/bin/python",
+  "generated_by": "subagent round2 G7 (direct run of 16 weekly scripts)",
+  "results": [
+    {
+      "week": "W01",
+      "file": "W01_platform-survey.py",
+      "rc": 0,
+      "seconds": 2.04,
+      "key_output": "[图已保存] w01_platform_rank.png",
+      "stdout_lines": 13
+    },
+    {
+      "week": "W02",
+      "file": "W02_deploy-preflight.py",
+      "rc": 0,
+      "seconds": 0.1,
+      "key_output": "硬性 FAIL 项： 无 —— 可以执行 docker compose up -d",
+      "stdout_lines": 15
+    },
+    {
+      "week": "W03",
+      "file": "W03_mqtt-onboard.py",
+      "rc": 0,
+      "seconds": 0.82,
+      "key_output": "结论：逻辑层自测通过后，替换 Token 即可上机房联调。",
+      "stdout_lines": 20
+    },
+    {
+      "week": "W04",
+      "file": "W04_modbus-check.py",
+      "rc": 0,
+      "seconds": 0.85,
+      "key_output": "工程纪律：任何点位变更必须走变更单并同步三方。",
+      "stdout_lines": 12
+    },
+    {
+      "week": "W05",
+      "file": "W05_thing-model-validator.py",
+      "rc": 0,
+      "seconds": 0.04,
+      "key_output": "结论： 存在问题，整改后复查",
+      "stdout_lines": 14
+    },
+    {
+      "week": "W06",
+      "file": "W06_rpc-safety.py",
+      "rc": 0,
+      "seconds": 0.04,
+      "key_output": "安全三条纪律：权限 · 限幅 · 二次确认（二次确认属 UI 层，接口层由本测试守护）",
+      "stdout_lines": 18
+    },
+    {
+      "week": "W07",
+      "file": "W07_alarm-sim.py",
+      "rc": 0,
+      "seconds": 1.47,
+      "key_output": "[图已保存] w07_alarm_sim.png",
+      "stdout_lines": 7
+    },
+    {
+      "week": "W08",
+      "file": "W08_ts-sql-workshop.py",
+      "rc": 0,
+      "seconds": 0.94,
+      "key_output": "（5min 均值未过 2.8，瞬时值筛查见第 7 周告警）",
+      "stdout_lines": 23
+    },
+    {
+      "week": "W09",
+      "file": "W09_data-cleaning.py",
+      "rc": 0,
+      "seconds": 1.62,
+      "key_output": "自检：若把 VIB_MAX 改为 15，10~15 区间的真实尖峰将残留污染聚合均值 —— 这就是量程必须贴传感器手册的原因。",
+      "stdout_lines": 5
+    },
+    {
+      "week": "W10",
+      "file": "W10_health-score.py",
+      "rc": 0,
+      "seconds": 1.61,
+      "key_output": "权重实验提示：把 W 改为 {vib:0.70, temp:0.20, load:0.10}，CNC-02 分数会更低 —— 权重决定结论的灵敏度。",
+      "stdout_lines": 9
+    },
+    {
+      "week": "W11",
+      "file": "W11_iforest-anomaly.py",
+      "rc": 0,
+      "seconds": 2.06,
+      "key_output": "[图已保存] w11_iforest.png",
+      "stdout_lines": 3
+    },
+    {
+      "week": "W12",
+      "file": "W12_dashboard-gen.py",
+      "rc": 0,
+      "seconds": 0.04,
+      "key_output": "[已导出] dashboard.json（机房导入 ThingsBoard 的结构参照）",
+      "stdout_lines": 14
+    },
+    {
+      "week": "W13",
+      "file": "W13_workorder-fsm.py",
+      "rc": 0,
+      "seconds": 0.03,
+      "key_output": "闭环率 = 已闭环 / 全部 = 1/1",
+      "stdout_lines": 8
+    },
+    {
+      "week": "W14",
+      "file": "W14_integration-check.py",
+      "rc": 0,
+      "seconds": 0.04,
+      "key_output": "集成纪律：冲突清零后才允许进入联调；接口变更必须广播全组并更新三件套。",
+      "stdout_lines": 6
+    },
+    {
+      "week": "W15",
+      "file": "W15_loadtest-kpi.py",
+      "rc": 0,
+      "seconds": 1.28,
+      "key_output": "结论：本机可验证项全部 PASS；平台侧项在机房联调后补全。",
+      "stdout_lines": 14
+    },
+    {
+      "week": "W16",
+      "file": "W16_exam-grader.py",
+      "rc": 0,
+      "seconds": 0.04,
+      "key_output": "评分哲学：每个验收点都可程序化判定 —— 这正是机试区别于笔试的公平性所在。",
+      "stdout_lines": 10
+    }
+  ]
+}

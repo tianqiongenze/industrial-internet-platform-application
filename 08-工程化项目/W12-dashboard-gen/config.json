@@ -1,0 +1,9 @@
+{
+  "week": 12,
+  "project": "dashboard-gen",
+  "params": {
+    "max_widgets": 7,
+    "refresh_min": 5,
+    "refresh_max": 600
+  }
+}

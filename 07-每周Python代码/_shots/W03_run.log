@@ -1,0 +1,20 @@
+=== 10 个教学采样点（seed=42） ===
+ spindle_speed  vibration  bearing_temp  status
+        2964.0       1.76          53.2 running
+        3406.1       1.84          54.3 running
+        4565.1       2.01          58.9 running
+           0.0       0.12          36.0    idle
+        5352.5       1.94          62.0 running
+        6035.9       1.78          62.1 running
+        5939.7       1.99          62.5 running
+        6032.3       1.77          59.4 running
+        5800.6       2.02          60.3 running
+        5073.7       1.86          59.8 running
+
+振动统计：mean=1.707  max=2.016（合成值）
+=== 协议校验 ===
+① 主题格式 v1/devices/me/telemetry -> PASS
+② JSON 必备键（10 条）-> PASS（0 缺键）
+③ 载荷示例：{"spindle_speed": 2964.0, "vibration": 1.756, "bearing_temp": 53.2, "motor_current": 13....
+
+结论：离线载荷结构自测PASS；真实 MQTT 发布、Token、QoS 与平台接收须在机房逐项验收。

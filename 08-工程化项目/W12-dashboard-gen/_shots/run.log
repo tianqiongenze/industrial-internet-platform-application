@@ -1,0 +1,14 @@
+=== 六宫格组件清单 ===
+  topology   车间设备拓扑     数据源=entity:CNC-01/02/03.status             刷新=5s
+  rt-curve   实时遥测曲线     数据源=timeseries:CNC-02.vibration            刷新=5s
+  alarm      告警中心       数据源=alarms:spindle_overheat                刷新=10s
+  health     设备健康榜      数据源=external:health_1h.csv                 刷新=60s
+  trend      健康度趋势      数据源=external:health_1h.csv                 刷新=300s
+  workorder  待办工单       数据源=api:/api/workorders?status=open        刷新=30s
+
+=== 审计三查 ===
+① 组件数 ≤7：6 -> PASS
+② 数据源声明非空且标明未接线：PASS
+③ 刷新周期声明在5~600s：PASS
+
+[已导出] dashboard.json（教学规格；非 ThingsBoard 可直接导入配置）

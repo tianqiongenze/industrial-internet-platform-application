@@ -1,0 +1,25 @@
+{
+  "week": 14,
+  "project": "integration-check",
+  "params": {
+    "datasource": [
+      {
+        "widget": "rt-curve",
+        "kind": "telemetry",
+        "device": "CNC-02",
+        "key": "vibration"
+      },
+      {
+        "widget": "topology",
+        "kind": "telemetry",
+        "device": "CNC-04",
+        "key": "status"
+      },
+      {
+        "widget": "workorder",
+        "kind": "api",
+        "path": "/api/workorders?status=open"
+      }
+    ]
+  }
+}

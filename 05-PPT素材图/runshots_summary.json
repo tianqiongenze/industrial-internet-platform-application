@@ -1,0 +1,85 @@
+{
+  "source_note": "以 07-每周Python代码/_shots/run_evidence.json（pp03 环境 Python 3.12.11 实跑 16 脚本 rc=0）的每周关键输出为源",
+  "runs": [
+    {
+      "week": "W01",
+      "key_metric": "加权评分排序：综合得分榜首平台及得分",
+      "source_file": "07-每周Python代码/_shots/run_evidence.json"
+    },
+    {
+      "week": "W02",
+      "key_metric": "部署预检：硬性 FAIL 项 = 0（可执行 docker compose up -d）",
+      "source_file": "07-每周Python代码/_shots/run_evidence.json"
+    },
+    {
+      "week": "W03",
+      "key_metric": "MQTT 逻辑层自测通过",
+      "source_file": "07-每周Python代码/_shots/run_evidence.json"
+    },
+    {
+      "week": "W04",
+      "key_metric": "Modbus 点位核对：变更单纪律",
+      "source_file": "07-每周Python代码/_shots/run_evidence.json"
+    },
+    {
+      "week": "W05",
+      "key_metric": "物模型校验：存在问题待整改",
+      "source_file": "07-每周Python代码/_shots/run_evidence.json"
+    },
+    {
+      "week": "W06",
+      "key_metric": "反控安全三纪律：权限·限幅·二次确认",
+      "source_file": "07-每周Python代码/_shots/run_evidence.json"
+    },
+    {
+      "week": "W07",
+      "key_metric": "告警仿真图 w07_alarm_sim.png",
+      "source_file": "07-每周Python代码/_shots/run_evidence.json"
+    },
+    {
+      "week": "W08",
+      "key_metric": "5min 聚合 2016 行未过 2.8 阈值（瞬时值转 W07）",
+      "source_file": "07-每周Python代码/_shots/run_evidence.json"
+    },
+    {
+      "week": "W09",
+      "key_metric": "清洗复现：缺失 103 / 超量程 149 / 聚合 2016 行",
+      "source_file": "07-每周Python代码/_shots/run_evidence.json"
+    },
+    {
+      "week": "W10",
+      "key_metric": "24h 平均健康度 92.7 / 35.1 / 95.0",
+      "source_file": "07-每周Python代码/_shots/run_evidence.json"
+    },
+    {
+      "week": "W11",
+      "key_metric": "孤立森林：1099 稳态样本检出 33 点",
+      "source_file": "07-每周Python代码/_shots/run_evidence.json"
+    },
+    {
+      "week": "W12",
+      "key_metric": "大屏导出 dashboard.json",
+      "source_file": "07-每周Python代码/_shots/run_evidence.json"
+    },
+    {
+      "week": "W13",
+      "key_metric": "工单闭环率 = 1/1",
+      "source_file": "07-每周Python代码/_shots/run_evidence.json"
+    },
+    {
+      "week": "W14",
+      "key_metric": "接口冲突清零",
+      "source_file": "07-每周Python代码/_shots/run_evidence.json"
+    },
+    {
+      "week": "W15",
+      "key_metric": "本机可验证项全部 PASS",
+      "source_file": "07-每周Python代码/_shots/run_evidence.json"
+    },
+    {
+      "week": "W16",
+      "key_metric": "机试评分：验收点全部程序化判定",
+      "source_file": "07-每周Python代码/_shots/run_evidence.json"
+    }
+  ]
+}

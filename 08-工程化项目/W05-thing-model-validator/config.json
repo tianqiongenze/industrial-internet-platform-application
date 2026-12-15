@@ -1,0 +1,7 @@
+{
+  "week": 5,
+  "project": "thing-model-validator",
+  "params": {
+    "naming_regex": "^[a-z][a-z0-9_]*$"
+  }
+}

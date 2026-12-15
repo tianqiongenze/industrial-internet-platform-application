@@ -1,0 +1,11 @@
+{
+  "week": 1,
+  "project": "platform-survey",
+  "params": {
+    "weights": {
+      "功能评分": 0.4,
+      "成本评分": 0.3,
+      "开放性评分": 0.3
+    }
+  }
+}

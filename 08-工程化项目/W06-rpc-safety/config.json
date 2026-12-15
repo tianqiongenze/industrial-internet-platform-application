@@ -1,0 +1,8 @@
+{
+  "week": 6,
+  "project": "rpc-safety",
+  "params": {
+    "rate_min": 0,
+    "rate_max": 120
+  }
+}

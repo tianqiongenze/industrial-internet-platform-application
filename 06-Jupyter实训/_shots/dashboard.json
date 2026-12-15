@@ -1,0 +1,92 @@
+{
+  "name": "机加车间监控大屏",
+  "artifactType": "teaching-dashboard-spec",
+  "thingsBoardImportable": false,
+  "dataMode": "DECLARED_ONLY",
+  "layout": "grid-6",
+  "widgets": [
+    {
+      "id": "topology",
+      "title": "车间设备拓扑",
+      "dataSource": "entity:CNC-01/02/03.status",
+      "bindingStatus": "UNVERIFIED",
+      "refreshSec": 5,
+      "layout": {
+        "x": 0,
+        "y": 0,
+        "w": 4,
+        "h": 2
+      }
+    },
+    {
+      "id": "rt-curve",
+      "title": "实时遥测曲线",
+      "dataSource": "timeseries:CNC-02.vibration",
+      "bindingStatus": "UNVERIFIED",
+      "refreshSec": 5,
+      "layout": {
+        "x": 4,
+        "y": 0,
+        "w": 4,
+        "h": 2
+      },
+      "plannedOverlay": {
+        "dataSource": "external:W11/anomalies.csv",
+        "bindingStatus": "UNVERIFIED",
+        "note": "CNC-02异常标记须按设备ID和时间戳对齐；本脚本不读取或绑定CSV"
+      }
+    },
+    {
+      "id": "alarm",
+      "title": "告警中心",
+      "dataSource": "alarms:spindle_overheat",
+      "bindingStatus": "UNVERIFIED",
+      "refreshSec": 10,
+      "layout": {
+        "x": 8,
+        "y": 0,
+        "w": 4,
+        "h": 2
+      }
+    },
+    {
+      "id": "health",
+      "title": "设备健康榜",
+      "dataSource": "external:health_1h.csv",
+      "bindingStatus": "UNVERIFIED",
+      "refreshSec": 60,
+      "layout": {
+        "x": 0,
+        "y": 2,
+        "w": 4,
+        "h": 2
+      }
+    },
+    {
+      "id": "trend",
+      "title": "健康度趋势",
+      "dataSource": "external:health_1h.csv",
+      "bindingStatus": "UNVERIFIED",
+      "refreshSec": 300,
+      "layout": {
+        "x": 4,
+        "y": 2,
+        "w": 4,
+        "h": 2
+      }
+    },
+    {
+      "id": "workorder",
+      "title": "待办工单",
+      "dataSource": "api:/api/workorders?status=open",
+      "bindingStatus": "UNVERIFIED",
+      "refreshSec": 30,
+      "layout": {
+        "x": 8,
+        "y": 2,
+        "w": 4,
+        "h": 2
+      }
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "week": 2,
+  "project": "deploy-preflight",
+  "params": {
+    "min_free_gb": 20,
+    "ports": [
+      8080,
+      1883,
+      6041
+    ],
+    "tb_ports": [
+      "8080",
+      "1883"
+    ],
+    "services": [
+      "thingsboard",
+      "tdengine"
+    ]
+  }
+}

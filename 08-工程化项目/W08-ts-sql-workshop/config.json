@@ -1,0 +1,8 @@
+{
+  "week": 8,
+  "project": "ts-sql-workshop",
+  "data_dir": "../../01-贯穿项目工程-数控机加车间预测性维护/analysis/output",
+  "params": {
+    "vib_alarm": 2.8
+  }
+}

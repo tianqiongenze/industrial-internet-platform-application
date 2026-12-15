@@ -1,0 +1,16 @@
+{
+  "week": 10,
+  "project": "health-score",
+  "params": {
+    "weights": {
+      "vib": 0.45,
+      "temp": 0.35,
+      "load": 0.2
+    },
+    "rated": {
+      "CNC-01": 22.0,
+      "CNC-02": 18.0,
+      "CNC-03": 22.0
+    }
+  }
+}

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>工单闭环｜本机教学演示</title>
+  <style>
+    :root { color-scheme: light; font-family: system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif; background:#f5f8fc; color:#132033; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-size:16px; line-height:1.55; }
+    header { background:#173b77; color:white; padding:24px max(20px,calc((100vw - 1080px)/2)); }
+    h1 { margin:0; font-size:clamp(26px,4vw,36px); line-height:1.25; }
+    header p { margin:10px 0 0; max-width:72ch; color:#e7efff; }
+    main { max-width:1080px; margin:auto; padding:24px 20px 56px; }
+    .notice { background:#fff4d8; border-left:5px solid #b96308; padding:14px 16px; border-radius:8px; margin-bottom:20px; }
+    .grid { display:grid; grid-template-columns:minmax(280px,1fr) minmax(0,1.6fr); gap:20px; align-items:start; }
+    section { background:#fff; border:1px solid #d8e2ef; border-radius:14px; padding:22px; box-shadow:0 4px 18px #16345b0b; }
+    h2 { margin:0 0 16px; font-size:21px; }
+    label { display:block; font-weight:650; margin:14px 0 5px; }
+    input, select, button { font:inherit; min-height:44px; border-radius:8px; }
+    input, select { width:100%; padding:9px 12px; border:1px solid #8194af; background:#fff; color:#132033; }
+    button { border:0; background:#185abc; color:#fff; padding:9px 17px; font-weight:700; cursor:pointer; }
+    button:hover, button:focus-visible { background:#0b438f; }
+    button:focus-visible, input:focus-visible, select:focus-visible { outline:3px solid #f3a621; outline-offset:2px; }
+    .secondary { background:#475569; }
+    .close { background:#16754b; }
+    .toolbar { display:flex; gap:10px; flex-wrap:wrap; justify-content:space-between; align-items:center; margin-bottom:12px; }
+    .list { display:grid; gap:12px; }
+    article { border:1px solid #d8e2ef; border-radius:10px; padding:14px; }
+    article h3 { font-size:18px; margin:0 0 5px; }
+    article p { margin:4px 0; overflow-wrap:anywhere; }
+    .actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+    .tag { display:inline-block; background:#e7efff; color:#173b77; border-radius:999px; padding:2px 9px; font-size:14px; }
+    #message { min-height:2em; font-weight:650; }
+    small { color:#46576e; }
+    @media (max-width:760px) { .grid { grid-template-columns:1fr; } section { padding:18px; } main { padding:18px 14px 42px; } header { padding:21px 16px; } }
+  </style>
+</head>
+<body>
+  <header><h1>工单闭环 · 教学演示</h1><p>同一告警只建一单；按“待接单 → 处理中 → 已闭环”流转，并记录闭环时长。</p></header>
+  <main>
+    <div class="notice"><strong>本机模拟环境</strong>：数据只在当前服务进程内存中，重启即清空；无账号鉴权、企业告警接入或生产设备控制。手机布局需在实际设备上复核。</div>
+    <div class="grid">
+      <section aria-labelledby="create-title">
+        <h2 id="create-title">新建演示工单</h2>
+        <form id="create-form">
+          <label for="alarm">告警 ID</label><input id="alarm" required maxlength="80" placeholder="例如 ALM-DEMO-001">
+          <label for="device">设备</label><input id="device" required value="CNC-02" maxlength="80">
+          <label for="severity">严重程度</label><select id="severity"><option>CRITICAL</option><option>MAJOR</option><option>MINOR</option></select>
+          <p><button type="submit">创建工单</button></p>
+        </form>
+        <p id="message" role="status" aria-live="polite"></p>
+        <small>重复告警 ID 会返回原工单编号；该演示不包含数据库持久化。</small>
+      </section>
+      <section aria-labelledby="list-title">
+        <div class="toolbar"><h2 id="list-title">工单列表</h2><button type="button" class="secondary" id="refresh">刷新列表</button></div>
+        <div id="orders" class="list" aria-live="polite"></div>
+      </section>
+    </div>
+  </main>
+  <script>
+    const ordersNode = document.getElementById('orders');
+    const messageNode = document.getElementById('message');
+    const make = (tag, text, className) => { const node = document.createElement(tag); node.textContent = text; if (className) node.className = className; return node; };
+    async function request(path, payload) {
+      const options = payload === undefined ? {} : { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload) };
+      const response = await fetch(path, options);
+      const body = await response.json();
+      if (!response.ok) throw new Error(body.reason || `HTTP ${response.status}`);
+      return body;
+    }
+    function showMessage(text) { messageNode.textContent = text; }
+    async function refresh() {
+      try {
+        const {orders} = await request('/workorders');
+        ordersNode.replaceChildren();
+        if (!orders.length) { ordersNode.append(make('p','暂无工单。请创建一条教学告警。')); return; }
+        for (const order of [...orders].reverse()) {
+          const card = document.createElement('article');
+          card.append(make('h3',`${order.orderId} · ${order.device}`));
+          card.append(make('span',order.status,'tag'));
+          card.append(make('p',`告警：${order.alarm_id}｜级别：${order.severity}`));
+          if (order.team) card.append(make('p',`处理班组：${order.team}`));
+          if (order.closed) card.append(make('p',`闭环时长：${((order.closed - order.created)/60).toFixed(1)} 分钟`));
+          const actions = make('div','','actions');
+          if (order.status === '待接单') {
+            const button = make('button','接单');
+            button.onclick = async () => { const team = window.prompt('请输入处理班组','机加班组A'); if (!team) return; try { await request(`/workorders/${encodeURIComponent(order.orderId)}/take`,{team}); showMessage(`${order.orderId} 已接单`); await refresh(); } catch (error) { showMessage(error.message); } };
+            actions.append(button);
+          } else if (order.status === '处理中') {
+            const button = make('button','完成并闭环','close');
+            button.onclick = async () => { try { const result = await request(`/workorders/${encodeURIComponent(order.orderId)}/close`,{}); showMessage(`${order.orderId} 已闭环，时长 ${result.kpi_min} 分钟`); await refresh(); } catch (error) { showMessage(error.message); } };
+            actions.append(button);
+          }
+          card.append(actions); ordersNode.append(card);
+        }
+      } catch (error) { ordersNode.replaceChildren(make('p',`读取失败：${error.message}`)); }
+    }
+    document.getElementById('create-form').onsubmit = async event => {
+      event.preventDefault();
+      try {
+        const result = await request('/workorders', {alarm_id:document.getElementById('alarm').value.trim(), device:document.getElementById('device').value.trim(), severity:document.getElementById('severity').value});
+        showMessage(result.reason === 'duplicated' ? `重复告警，原工单 ${result.orderId}` : `已创建 ${result.orderId}`);
+        await refresh();
+      } catch (error) { showMessage(error.message); }
+    };
+    document.getElementById('refresh').onclick = refresh;
+    refresh();
+  </script>
+</body>
+</html>

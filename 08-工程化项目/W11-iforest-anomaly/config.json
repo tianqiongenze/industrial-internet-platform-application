@@ -1,0 +1,10 @@
+{
+  "week": 11,
+  "project": "iforest-anomaly",
+  "params": {
+    "n_trees": 100,
+    "sample": 256,
+    "seed": 42,
+    "quantile": 0.97
+  }
+}

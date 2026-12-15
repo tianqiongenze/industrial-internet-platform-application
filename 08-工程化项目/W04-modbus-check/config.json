@@ -1,0 +1,7 @@
+{
+  "week": 4,
+  "project": "modbus-check",
+  "params": {
+    "scale_divisor": 10
+  }
+}

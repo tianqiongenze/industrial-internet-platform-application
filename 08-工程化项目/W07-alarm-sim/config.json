@@ -1,0 +1,10 @@
+{
+  "week": 7,
+  "project": "alarm-sim",
+  "params": {
+    "trig": 70.0,
+    "hold": 12,
+    "clear": 65.0,
+    "clear_hold": 60
+  }
+}
